@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e1a"><title>E APEX NOTCH · EYAD</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body><main>
+  <header dir="ltr"><div class="mark">E<span>●</span></div><div class="brand"><strong>E APEX NOTCH</strong><small>BEYOND THE LIMITS · BY EYAD</small></div><select id="language" aria-label="Language / اللغة"><option value="auto">Auto</option><option value="ar">العربية</option><option value="en">English</option></select><div id="connection" class="badge">غير متصل</div></header>
+  <section id="pairing" class="card"><div class="eyebrow">ربط مؤقت برمز من 6 أرقام</div><h1>اربط لوحة التحكم</h1><p>من الكمبيوتر، فعّل التحكم من الهاتف في Design Studio ثم اضغط «Pair browser» داخل الجزيرة. افتح العنوان المعروض من هاتفك على نفس الشبكة، واكتب الرمز خلال دقيقتين.</p><form id="pair-form"><input id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="رمز من 6 أرقام" required><button>ربط</button></form><p id="pair-error" class="error"></p><p class="muted">الاتصال المحلي هنا عبر HTTP، لذلك استخدم شبكة Wi‑Fi تثق بها فقط. اقفل خيار التحكم من الهاتف بعد الانتهاء.</p></section>
+  <div id="dashboard" hidden>
+    <nav><button data-tab="design" class="active">التصميم</button><button data-tab="control">الكمبيوتر</button><button data-tab="messages">الرسائل</button><button data-tab="assistant">المساعد</button><button data-tab="devices">الجهاز</button></nav>
+    <section id="design" class="tab card">
+      <div class="eyebrow">DESIGN STUDIO</div><h1>اختار تصميمك</h1><p class="muted">اضغط على أي تصميم لتطبيقه فورًا على الجزيرة.</p>
+      <div id="theme-grid" class="theme-grid"></div>
+      <div class="section-title"><h2>تصاميمي</h2><span id="theme-count" class="muted"></span></div>
+      <div id="saved-grid" class="theme-grid"></div>
+      <div class="section-title"><h2>الخلفيات</h2></div>
+      <div id="background-grid" class="background-grid"></div>
+      <div class="section-title"><h2>تعديل مباشر</h2></div>
+      <div class="preview"><div id="island-preview" dir="ltr"><i></i><b>E APEX NOTCH</b><span id="preview-time">12:00</span></div></div>
+      <label>الخلفية <input id="background" type="color" value="#11101d"></label>
+      <label>اللون الرئيسي <input id="accent" type="color" value="#a465ff"></label>
+      <label>العرض <input id="width" type="range" min="240" max="650" value="340"><output id="width-value">340 px</output></label>
+      <label>الشفافية <input id="opacity" type="range" min="0.35" max="1" step="0.01" value="0.96"><output id="opacity-value">96%</output></label>
+      <button id="apply" class="wide">طبّق التعديل</button>
+      <form id="save-theme-form"><input id="theme-name" maxlength="40" placeholder="اسم التصميم الجديد" required><button type="submit">احفظ تصميمي</button></form>
+      <p id="design-result" class="muted" role="status"></p>
+    </section>
+    <section id="control" class="tab card" hidden>
+      <div class="eyebrow">PC CONTROL</div><h1>التحكم بالكمبيوتر</h1>
+      <div class="stats"><div><span>المعالج</span><strong id="cpu">—</strong></div><div><span>الذاكرة</span><strong id="ram">—</strong></div></div>
+      <p class="muted">البطارية: <span id="battery">—</span></p>
+      <div class="section-title"><h2>الوسائط</h2></div><p id="now-playing" class="muted">لا توجد أغنية نشطة</p>
+      <div class="grid" id="commands">
+        <button data-command="volume.down">خفض الصوت −</button><button data-command="volume.up">رفع الصوت +</button><button data-command="volume.mute">كتم الصوت</button>
+        <button data-command="media.previous">السابق</button><button data-command="media.playpause">تشغيل / إيقاف</button><button data-command="media.next">التالي</button>
+        <button data-command="app.hub">✦ Apex Hub</button><button data-command="app.settings">الإعدادات</button><button data-command="app.explorer">الملفات</button><button data-command="app.notepad">المفكرة</button><button data-command="app.calculator">الحاسبة</button>
+        <button data-command="island.always">تبديل الظهور الدائم</button><button data-command="game.toggle" aria-pressed="false">🎮 تبديل وضع اللعب</button><button data-command="system.lock" class="lock">🔒 قفل الشاشة</button>
+      </div>
+      <p id="gaming-indicator" class="muted" role="status">وضع اللعب متوقف</p>
+      <div class="section-title"><h2>المكالمة</h2></div>
+      <label>تطبيق المكالمة <select id="call-app"><option value="Teams">Microsoft Teams</option><option value="Zoom">Zoom</option></select></label>
+      <div class="grid"><button data-command="call.mic">تبديل الميكروفون</button><button data-command="call.camera">تبديل الكاميرا</button></div>
+      <div class="section-title"><h2>مؤقت التركيز</h2></div><p id="timer-label" class="muted">00:00</p>
+      <div class="grid"><button data-timer="5">5 دقائق</button><button data-timer="15">15 دقيقة</button><button data-timer="25">25 دقيقة</button><button id="timer-pause">إيقاف / متابعة</button><button id="timer-reset">إعادة ضبط</button></div>
+      <div class="grid"><label for="timer-custom">وقتك بالدقائق (1–120)</label><input id="timer-custom" type="number" min="1" max="120" value="10" inputmode="numeric"><button id="timer-custom-start">ابدأ المؤقت</button></div>
+      <p id="command-result" class="muted" role="status"></p>
+    </section>
+    <section id="messages" class="tab card" hidden><div class="eyebrow">PHONE ↔ PC</div><h1>رسائل بين الهاتف واللابتوب</h1><p class="muted">تظهر رسالة الهاتف أعلى الجزيرة مع علامة PHONE. الرسائل مؤقتة وتختفي عند إيقاف الربط.</p><div id="device-messages" class="messages" role="log" aria-live="polite"></div><form id="message-form"><input id="message-input" placeholder="اكتب رسالة للكمبيوتر" dir="auto" maxlength="500" required><button>إرسال</button></form><p id="message-error" class="error" role="status"></p></section>
+    <section id="assistant" class="tab card" hidden><div class="eyebrow">E APEX ASSISTANT</div><h1>المساعد</h1><p class="muted">يدعم أوامر مصرية محددة للكمبيوتر والتصميم.</p><div id="chat-messages" class="messages"></div><form id="chat-form"><input id="chat-input" placeholder="اكتب طلبك هنا" dir="auto" maxlength="500" required><button>إرسال</button></form></section>
+    <section id="devices" class="tab card" hidden><div class="eyebrow">DEVICE</div><h1>هذا الكمبيوتر</h1><p>لوحة التحكم متصلة محليًا بالجزيرة.</p><p id="sync-time" class="muted"></p><button id="disconnect" class="danger">فصل هذا المتصفح</button><div class="about"><strong>E APEX NOTCH</strong><span>Developed by EYAD</span><small>BEYOND THE LIMITS</small></div></section>
+  </div><footer>© EYAD · E APEX NOTCH</footer>
+</main><script src="/i18n.js"></script><script src="/app.js"></script></body></html>
